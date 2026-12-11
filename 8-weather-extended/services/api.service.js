@@ -33,7 +33,7 @@ const getWeather = async (city, lang, t) => {
 		params: {
 			q: city,
 			appid: token,
-			lang,
+			lang: lang ?? 'ru',
 			units: 'metric'
 		}
 	});

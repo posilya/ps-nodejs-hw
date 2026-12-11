@@ -51,6 +51,10 @@ const saveCities = async (cities, t) => {
 const getForecast = async (t) => {
 	try {
 		const cities = process.env.CITIES?.split(',') ?? await getKeyValue(TOKEN_DICTIONARY.cities);
+		if (!cities.length) {
+			printError(t.citiesNotSet);
+			return;
+		}
 		for (const city of cities) {
 			try {
 				const weather = await getWeather(
@@ -61,9 +65,9 @@ const getForecast = async (t) => {
 				printWeather(weather, getIcon(weather.weather[0].icon), t);	
 			} catch (e) {
 				if (e?.response?.status == 404) {
-					printError(citySetIncorrect(city));
+					printError(t.citySetIncorrect(city));
 				} else if (e?.response?.status == 401) {
-					printError(tokenSetIncorrect);
+					printError(t.tokenSetIncorrect);
 				} else {
 					printError(e.message);
 				}

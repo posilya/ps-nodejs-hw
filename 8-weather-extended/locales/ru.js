@@ -1,6 +1,7 @@
 export default {
     help: [
         'Без параметров - вывод погоды',
+        '-l [LANG] для установки языка',
 		'-s [CITY1,CITY2,...] для установки городов',
 		'-h для вывода помощи',
 		'-t [API_KEY] для сохранения токена',
@@ -15,6 +16,7 @@ export default {
     tokenNotSet: 'Не задан ключ API, задайте его через команду -t [API_KEY]',
     citiesNotPassed: 'Не передан список городов, разделённых через запятую',
     citiesSaved: 'Города сохранёны',
+    citiesNotSet: 'Не задан список городов, задайте его через команду -s [CITY1,CITY2,...]',
     citySetIncorrect: (city) => `Неверно указан город ${city}`,
     tokenSetIncorrect: 'Неверно указан токен',
     weatherInCity: (city) => `Погода в городе ${city}`,
