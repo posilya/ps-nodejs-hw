@@ -17,14 +17,14 @@ const saveToken = async (token) => {
 	}
 }
 
-const saveCity = async (city) => {
-	if (!city.length) {
-		printError('Не передан город');
+const saveCities = async (cities) => {
+	if (!cities.length) {
+		printError('Не передан список городов, разделённых через запятую');
 		return;
 	}
 	try {
-		await saveKeyValue(TOKEN_DICTIONARY.city, city);
-		printSuccess('Город сохранён');
+		await saveKeyValue(TOKEN_DICTIONARY.cities, cities.split(','));
+		printSuccess('Города сохранёны');
 	} catch (e) {
 		printError(e.message);
 	}
@@ -32,17 +32,23 @@ const saveCity = async (city) => {
 
 const getForecast = async () => {
 	try {
-		const city = process.env.CITY ?? await getKeyValue(TOKEN_DICTIONARY.city);
-		const weather = await getWeather(city);
-		printWeather(weather, getIcon(weather.weather[0].icon));
-	} catch (e) {
-		if (e?.response?.status == 404) {
-			printError('Неверно указан город');
-		} else if (e?.response?.status == 401) {
-			printError('Неверно указан токен');
-		} else {
-			printError(e.message);
+		const cities = process.env.CITIES?.split(',') ?? await getKeyValue(TOKEN_DICTIONARY.cities);
+		for (const city of cities) {
+			try {
+				const weather = await getWeather(city);
+				printWeather(weather, getIcon(weather.weather[0].icon));	
+			} catch (e) {
+				if (e?.response?.status == 404) {
+					printError(`Неверно указан город ${city}`);
+				} else if (e?.response?.status == 401) {
+					printError('Неверно указан токен');
+				} else {
+					printError(e.message);
+				}
+			}
 		}
+	} catch (e) {
+		printError(e.message);
 	}
 }
 
@@ -52,7 +58,7 @@ const initCLI = () => {
 		return printHelp();
 	}
 	if (args.s) {
-		return saveCity(args.s);
+		return saveCities(args.s);
 	}
 	if (args.t) {
 		return saveToken(args.t);

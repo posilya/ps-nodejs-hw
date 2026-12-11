@@ -13,7 +13,7 @@ const printHelp = () => {
 	console.log(
 		dedent`${chalk.bgCyan(' HELP ')}
 		Без параметров - вывод погоды
-		-s [CITY] для установки города
+		-s [CITY1,CITY2,...] для установки городов
 		-h для вывода помощи
 		-t [API_KEY] для сохранения токена
 		`
