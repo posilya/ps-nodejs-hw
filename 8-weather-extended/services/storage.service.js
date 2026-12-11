@@ -6,7 +6,8 @@ const filePath = join(homedir(), 'weather-data.json');
 
 const TOKEN_DICTIONARY = {
 	token: 'token',
-	cities: 'cities'
+	cities: 'cities',
+	lang: 'lang',
 }
 
 const saveKeyValue = async (key, value) => {

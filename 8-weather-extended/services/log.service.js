@@ -1,5 +1,4 @@
 import chalk from 'chalk';
-import dedent from 'dedent-js';
 
 const printError = (error) => {
 	console.log(chalk.bgRed(' ERROR ') + ' ' + error);
@@ -9,26 +8,21 @@ const printSuccess = (message) => {
 	console.log(chalk.bgGreen(' SUCCESS ') + ' ' + message);
 };
 
-const printHelp = () => {
+const printHelp = (t) => {
 	console.log(
-		dedent`${chalk.bgCyan(' HELP ')}
-		Без параметров - вывод погоды
-		-s [CITY1,CITY2,...] для установки городов
-		-h для вывода помощи
-		-t [API_KEY] для сохранения токена
-		`
+		`${chalk.bgCyan(' HELP ')}\n` +
+		t.help
 	);
 };
 
-const printWeather = (res, icon) => {
-	console.log(
-		dedent`${chalk.bgYellow(' WEATHER ')} Погода в городе ${res.name}
-		${icon}  ${res.weather[0].description}
-		Температура: ${res.main.temp} (ощущается как ${res.main.feels_like})
-		Влажность: ${res.main.humidity}%
-		Скорость ветра: ${res.wind.speed}
-		`
-	);
+const printWeather = (res, icon, t) => {
+	console.log([
+		`${chalk.bgYellow(' WEATHER ')} ${t.weatherInCity(res.name)}`,
+		`${icon}  ${res.weather[0].description}`,
+		t.temperature(res.main.temp, res.main.feels_like),
+		t.humidity(res.main.humidity),
+		t.windSpeed(res.wind.speed),
+	].join('\n'));
 };
 
 export { printError, printSuccess, printHelp, printWeather };

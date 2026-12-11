@@ -24,16 +24,16 @@ const getIcon = (icon) => {
 	}
 };
 
-const getWeather = async (city) => {
+const getWeather = async (city, lang, t) => {
 	const token = process.env.TOKEN ?? await getKeyValue(TOKEN_DICTIONARY.token);
 	if (!token) {
-		throw new Error('Не задан ключ API, задайте его через команду -t [API_KEY]');
+		throw new Error(t.tokenNotSet);
 	}
 	const { data } = await axios.get('https://api.openweathermap.org/data/2.5/weather', {
 		params: {
 			q: city,
 			appid: token,
-			lang: 'ru',
+			lang,
 			units: 'metric'
 		}
 	});
