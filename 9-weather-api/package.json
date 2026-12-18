@@ -10,9 +10,12 @@
   "license": "ISC",
   "author": "Илья Посаженников <pos_ilya@vk.com>",
   "type": "module",
-  "main": "src/app.js",
+  "main": "src/server.js",
   "scripts": {},
   "dependencies": {
     "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
   }
 }
