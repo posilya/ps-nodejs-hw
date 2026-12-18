@@ -1,0 +1,21 @@
+{
+  "name": "9-weather-api",
+  "version": "1.0.0",
+  "description": "API погоды",
+  "keywords": [
+    "api",
+    "weather",
+    "express"
+  ],
+  "license": "ISC",
+  "author": "Илья Посаженников <pos_ilya@vk.com>",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {},
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6"
+  }
+}
